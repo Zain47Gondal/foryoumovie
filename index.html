@@ -1,0 +1,180 @@
+[4/28/2026 4:46 AM] Pricn Ch: <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FOR YOU MOVIE - Official</title>
+    <style>
+        /* CSS Styling - Design Fix */
+        :root {
+            --red: #ff0000;
+            --bg: #0a0a0a;
+            --card: #1a1a1a;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #000;
+            padding: 15px 5%;
+            border-bottom: 3px solid var(--red);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo span { color: var(--red); }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 20px auto;
+        }
+
+        /* Admin Section */
+        .admin-panel {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            margin-bottom: 30px;
+        }
+
+        .admin-panel h2 { color: var(--red); margin-top: 0; font-size: 18px; }
+
+        .form-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        input, select {
+            padding: 12px;
+            background: #252525;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 4px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-upload {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        /* Movie Grid */
+        .grid-title { border-left: 5px solid var(--red); padding-left: 15px; margin-bottom: 20px; }
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .movie-card {
+            background: var(--card);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid #222;
+            position: relative;
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            background: #222;
+        }
+
+        .tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: var(--red);
+            font-size: 11px;
+            padding: 3px 8px;
+            font-weight: bold;
+            border-radius: 3px;
+        }
+
+        .info { padding: 12px; text-align: center; font-size: 14px; }
+
+        footer { text-align: center; padding: 40px; color: #555; border-top: 1px solid #222; margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">FOR YOU <span>MOVIE</span></a>
+    </header>
+
+    <div class="container">
+        <div class="admin-panel">
+            <h2>Admin: Upload Movie</h2>
+            <div class="form-row">
+                <input type="text" id="mvName" placeholder="Movie Title">
+                <input type="text" id="mvImg" placeholder="Poster URL (Link)">
+                <select id="mvQual">
+                    <option>1080p BluRay</option>
+                    <option>720p WEB-DL</option>
+                    <option>4K UHD</option>
+                </select>
+                <button class="btn-upload" onclick="addMovie()">Publish Now</button>
+            </div>
+        </div>
+[4/28/2026 4:46 AM] Pricn Ch: <h2 class="grid-title">Latest Uploads</h2>
+        <div class="movie-grid" id="mainGrid">
+            <div class="movie-card">
+                <span class="tag">1080p</span>
+                <img src="https://m.media-amazon.com/images/M/MV/BMp_V1_.jpg" alt="Movie" onerror="this.src='https://via.placeholder.com/200x300?text=No+Poster'">
+                <div class="info">Pushpa 2: The Rule (2024)</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>&copy; 2026 FOR YOU MOVIE - High Quality Streaming</footer>
+
+    <script>
+        function addMovie() {
+            var name = document.getElementById('mvName').value;
+            var img = document.getElementById('mvImg').value;
+            var qual = document.getElementById('mvQual').value;
+
+            if (name === "" || img === "") {
+                alert("Please fill Name and Link!");
+                return;
+            }
+
+            var grid = document.getElementById('mainGrid');
+            var card = document.createElement('div');
+            card.className = 'movie-card';
+
+            card.innerHTML = '<span class="tag">' + qual + '</span>' +
+                             '<img src="' + img + '" onerror="this.src=\'https://via.placeholder.com/200x300?text=No+Image\'">' +
+                             '<div class="info">' + name + '</div>';
+            
+            grid.insertBefore(card, grid.firstChild);
+
+            // Clear inputs
+            document.getElementById('mvName').value = "";
+            document.getElementById('mvImg').value = "";
+        }
+    </script>
+</body>
+</html>
